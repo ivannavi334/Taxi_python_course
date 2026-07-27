@@ -60,7 +60,7 @@ class Waypoint(BaseModel):
     location: tuple[float, float] = Field(..., description="Координаты контрольной точки")
 
 
-class OSMRResponse(BaseModel):
+class OSRMResponse(BaseModel):
     # Модель ответа от OSRM API
     code: str = Field(..., description="Код ответа")
     routes: list[Route] = Field(..., description="Список маршрутов")
@@ -75,6 +75,16 @@ class Order(BaseModel):
     def distance(self) -> float:
         # Метод для расчета расстояния между точками A и B
         return self.point_a - self.point_b
+
+
+class OrderCreateRequest(BaseModel):
+    start: Point
+    end: Point
+
+
+class OrderCreateResponse(BaseModel):
+    order_id: int
+    status: str
 
 
 
@@ -121,7 +131,7 @@ class Car(BaseModel):
         max_icon_length = 4
         progress_bar = "".join(track).ljust(max_icon_length + bar_length)
 
-        return f"🏁 {progress_bar}🏁"
+        return f"🏁 {progress_bar}"
 
     @property
     def finish_time(self) -> int:
@@ -133,3 +143,10 @@ class Car(BaseModel):
     __is_started: bool = False
     __covered_distance: float = 0
     __finish_time: int = 0
+
+
+
+class OrderResponse(BaseModel):
+    order_id: int = Field(..., description="ID заказа")
+    status: str = Field(..., description="Статус заказа")
+    

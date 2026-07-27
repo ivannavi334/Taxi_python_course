@@ -87,3 +87,4 @@ class Race:
         for index, car in enumerate(sorted_cars, start=1):
             print(f"{index}. {car.driver_name} - Пройдено: {car.order.distance:.2f} км")
             print(f"   Время: {car.finish_time} сек")
+            
